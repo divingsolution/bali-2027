@@ -11,3 +11,6 @@
 /* Official Hippo coast panorama with a separate mobile composition. */
 .bt-hero-photo picture{display:block}.bt-hero-photo img{aspect-ratio:16/7;object-position:50% 50%}@media(max-width:600px){.bt-hero-photo img{aspect-ratio:1/1;object-position:50% 50%}}
 
+/* Real Hippo boat photo replacing the schematic illustration. */
+.bt-boat-panel{padding:0;overflow:hidden;background:#f1f9fb}.bt-real-boat{position:relative;background:#dcecf4}.bt-real-boat img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 60%}.bt-real-boat figcaption{position:absolute;bottom:16px;left:20px;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;background:rgba(10,43,64,.65);border-radius:99px;padding:5px 12px}.bt-boat-panel>.bt-eyebrow{margin:26px 28px 12px}.bt-boat-panel>h3{margin:0 28px 22px}.bt-boat-panel>.bt-route{margin:0 28px 28px}@media(max-width:600px){.bt-boat-panel{padding:0}.bt-boat-panel>.bt-eyebrow{margin:24px 22px 12px}.bt-boat-panel>h3{margin:0 22px 22px}.bt-boat-panel>.bt-route{margin:0 22px 24px}.bt-dive-map .bt-map-small{font-size:24px}}
+
