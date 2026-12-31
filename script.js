@@ -5,3 +5,12 @@ if(btCopy)btCopy.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(message);status.textContent='복사했습니다. 카카오톡 상담창에 붙여넣어 주세요.'}
   catch{status.textContent='문구 복사가 지원되지 않습니다. 카카오톡에서 발리 여행 참가 인원·자격·로그 수를 알려주세요.'}
 });
+
+// Point cards highlight their real geographic location without hiding content.
+const btPointButtons=[...document.querySelectorAll('[data-map-select]')];
+function btSelectPoint(key){
+  btPointButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapSelect===key)));
+  document.querySelectorAll('[data-map-marker]').forEach(marker=>marker.classList.toggle('is-selected',marker.dataset.mapMarker===key));
+}
+btPointButtons.forEach(button=>button.addEventListener('click',()=>btSelectPoint(button.dataset.mapSelect)));
+if(btPointButtons.length)btSelectPoint('penida');
