@@ -282,3 +282,86 @@ summary{cursor:pointer}
 @media(max-width:370px){.actions a,.actions button{width:100%}.booking-documents,.bt-booking-documents{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.motion .reveal{opacity:1;transform:none}}
 
+
+/* Bali dive areas. The buttons also work as a numbered key to the chart. */
+#bt-map .ds-map-layout{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:clamp(30px,3.2vw,52px);align-items:center}
+#bt-map .bt-dive-map{position:relative;overflow:hidden;background:#164d5b;aspect-ratio:620/496;margin:0;border:none;border-radius:0;container-type:inline-size}
+#bt-map .ds-chart{width:100%;height:auto;max-width:none;display:block;position:absolute;right:0;top:0;overflow:hidden;font-family:var(--sans)}
+.ds-chart .ds-compass{color:#f8f1dc}
+.ds-chart .ds-airport{font-size:15px;letter-spacing:0}
+.ds-chart .ds-pin{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.ds-pin .ds-leader{fill:none;stroke:#fcfae9;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.ds-pin .ds-site{fill:white;font-weight:620;font-size:20px;letter-spacing:-.035em}
+.ds-pin .ds-tag{font-size:12px;fill:#d6eae6;letter-spacing:1.15px;font-family:var(--sans)}
+.ds-pin .ds-sub{font-size:14px;letter-spacing:0}
+.ds-pin .ds-dot{fill:#164e5c;stroke:#fffcef;stroke-width:2;transition:fill .2s}
+.ds-pin .ds-digit{font:600 14px var(--sans);text-anchor:middle;letter-spacing:0;fill:white}
+.ds-pin .bt-map-pulse{fill:#dfbb76;opacity:0;transform-box:fill-box;transform-origin:center}
+.ds-pin.is-selected .bt-map-pulse{animation:bt-map-pulse 2.8s ease-in-out infinite;opacity:.48}
+.ds-pin.is-selected .ds-dot{fill:#f5d28c;stroke:#fffae9}
+.ds-pin.is-selected .ds-digit{fill:#183e48}
+.ds-pin.is-selected .ds-site{fill:#ffdda1}
+.ds-pin.is-selected .ds-leader{stroke:#ffdf9f;stroke-width:2}
+.ds-pin:focus-visible .ds-text,.ds-pin:hover .ds-text{text-decoration:underline;text-underline-offset:5px}
+.ds-pin:focus-visible .ds-focus{stroke:#fff;stroke-width:2;stroke-dasharray:4 3}
+.ds-pin .ds-focus{fill:transparent;stroke:none;pointer-events:all}
+#bt-map .bt-point-cards{display:grid;grid-template-columns:1fr;gap:0;margin:0;align-self:stretch;grid-template-rows:repeat(3,auto)}
+#bt-map .bt-point-cards article{border:0;margin:0;border-radius:0;display:flex;justify-content:center;flex-direction:column;padding:clamp(13px,1.45vw,23px) 0;background:white}
+#bt-map .bt-point-cards article+article{border-top:1px solid var(--line)}
+#bt-map .bt-point-selector{width:100%;margin:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:13px;row-gap:0;text-align:left;padding:0;place-items:baseline start}
+#bt-map .bt-point-selector:focus-visible{outline-offset:4px}
+#bt-map .bt-point-selector .ds-no{font:italic 18px/1.2 var(--serif);letter-spacing:.015em;color:#697e83;min-width:24px;margin:0;grid-row:1/3}
+#bt-map .ds-place{font-size:clamp(18px,1.6vw,22px);font-weight:630;color:var(--ink);line-height:1.5;letter-spacing:-.04em}
+#bt-map .bt-point-selector[aria-pressed=true] .ds-no{color:#916a30}
+#bt-map .bt-point-selector[aria-pressed=true] .ds-place,#bt-map .bt-point-selector:hover .ds-place{color:var(--tone)}
+#bt-map .bt-point-key{grid-column:2;font-size:13px;line-height:1.7;color:#3e6d70;letter-spacing:-.016em;margin-top:3px}
+#bt-map .ds-place-copy{font-size:15px;color:#41545c;margin:6px 0 0 37px;line-height:1.8}
+#bt-map .ds-mobile-key{display:none}
+#bt-map .bt-map-note{text-align:left;margin:16px 0 0!important;color:#63757a;font-size:13px;text-wrap:pretty;line-height:1.8}
+@container (max-width:530px){
+ .ds-chart .ds-site{font-size:23px}
+ .ds-chart .ds-tag{font-size:14px}
+ .ds-chart .ds-sub,.ds-chart .ds-airport{font-size:16px}
+ .ds-chart .ds-digit{font-size:15px}
+}
+@media(min-width:871px) and (max-width:1120px){
+ #bt-map .ds-map-layout{grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);gap:24px}
+ #bt-map .bt-point-cards article{padding:10px 0}
+ #bt-map .ds-place-copy{font-size:14px;line-height:1.65;margin-top:4px}
+}
+@media(max-width:870px){
+ #bt-map .ds-map-layout{grid-template-columns:minmax(0,1fr);gap:6px}
+ #bt-map .bt-point-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto}
+ #bt-map .bt-point-cards article{display:contents}
+ #bt-map .bt-point-selector{grid-row:1;display:flex;align-items:center;justify-content:center;gap:6px;border-bottom:1px solid #cfdcd9;min-height:55px;position:relative;padding:10px 0;flex-wrap:wrap}
+ #bt-map .bt-point-selector[aria-pressed=true]{border-bottom:2px solid var(--tone)}
+ #bt-map .ds-place{font-size:clamp(14px,3.8vw,18px)}
+ #bt-map .bt-point-selector .ds-no{grid-column:auto;min-width:auto;font-size:15px}
+ #bt-map .bt-point-key{display:none}
+ #bt-map .ds-place-copy{grid-column:1/-1;grid-row:2;color:var(--text);font-size:15px;line-height:1.75;margin:16px 0 0;padding:0 1px}
+ #bt-map .ds-mobile-key{display:block;font-weight:600;color:var(--tone);font-size:14px;margin-bottom:4px}
+ #bt-map [aria-pressed=false]+.ds-place-copy{visibility:hidden;pointer-events:none}
+ #bt-map .bt-map-note{font-size:13px;margin-top:11px!important}
+}
+@media(max-width:530px){
+ #bt-map .bt-dive-map{aspect-ratio:504/496}
+ #bt-map .ds-chart{width:123.016%}
+ .ds-chart .ds-compass{transform:translate(306px,68px) scale(.86)}
+ .ds-chart .ds-ocean-name{display:none}
+ .ds-chart .ds-airport-prefix{display:none}
+ .ds-chart .ds-airport{font-size:20px;transform:translate(1px,0)}
+ .ds-chart .ds-site{font-size:24px}
+ .ds-chart .ds-tag{font-size:15px;letter-spacing:.8px}
+ .ds-chart .ds-sub{font-size:18px}
+ .ds-chart .ds-symbol{transform-box:fill-box;transform-origin:center;transform:scale(1.22)}
+ #bt-map .ds-place-copy{font-size:14px}
+}
+@media(max-width:380px){
+ #bt-map .bt-point-selector{gap:4px}
+ #bt-map .bt-point-selector .ds-no{font-size:13px}
+ .ds-chart .ds-site{font-size:25px}
+ .ds-chart .ds-tag{display:none}
+ .ds-chart .ds-tag.ds-sub{display:block;font-size:20px}
+}
+@media(max-width:337px){#bt-map .bt-point-selector .ds-no{display:none}}
+@media(prefers-reduced-motion:reduce){.ds-pin.is-selected .bt-map-pulse{animation:none}.ds-pin .ds-dot{transition:none}}

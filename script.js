@@ -6,14 +6,35 @@ if(btCopy)btCopy.addEventListener('click',async()=>{
   catch{status.textContent='문구 복사가 지원되지 않습니다. 카카오톡에서 발리 여행 참가 인원·자격·로그 수를 알려주세요.'}
 });
 
-// Point cards highlight their real geographic location without hiding content.
+// Both controls address the same place. Keep the map usable with a keyboard.
 const btPointButtons=[...document.querySelectorAll('[data-map-select]')];
-function btSelectPoint(key){
-  btPointButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapSelect===key)));
-  document.querySelectorAll('[data-map-marker]').forEach(marker=>marker.classList.toggle('is-selected',marker.dataset.mapMarker===key));
+const btMapPins=[...document.querySelectorAll('[data-map-marker]')];
+function btSelectPoint(key) {
+  if (!btPointButtons.some(b=>b.dataset.mapSelect===key)) return;
+  for (const b of btPointButtons) b.setAttribute('aria-pressed',String(b.dataset.mapSelect===key));
+  for (const pin of btMapPins) {
+    const selected=pin.dataset.mapMarker===key;
+    pin.classList.toggle('is-selected',selected);
+    pin.setAttribute('aria-pressed',String(selected));
+  }
 }
-btPointButtons.forEach(button=>button.addEventListener('click',()=>btSelectPoint(button.dataset.mapSelect)));
-if(btPointButtons.length)btSelectPoint('penida');
+btPointButtons.forEach(b=>b.addEventListener('click',()=>btSelectPoint(b.dataset.mapSelect)));
+for(const pin of btMapPins){
+  const activate=()=>btSelectPoint(pin.dataset.mapMarker);
+  pin.addEventListener('click',activate);
+  pin.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}
+  });
+}
+function btPointFromLink(){
+  const link=btPointButtons.find(b=>'#'+b.parentElement.id===location.hash);
+  if(link){
+    btSelectPoint(link.dataset.mapSelect);
+    if(matchMedia('(max-width:870px)').matches)document.getElementById('bt-map').scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',btPointFromLink);
+btPointFromLink();
 
 
 // Photo links also work in browsers without a native dialog.
